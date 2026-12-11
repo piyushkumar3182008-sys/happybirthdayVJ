@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 17th Birthday, Cutiepie ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient starry backdrop (full viewport) -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="twinkle-layer" id="twinkleLayer"></div>
+  </div>
+
+  <!-- Confetti & Sparkle Overlay Canvas -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Main 9:16 Portrait Stage -->
+  <main class="stage" id="stage">
+    <!-- Persistent Top Header: Hanging Moons & Stars -->
+    <header class="celestial-header" aria-hidden="true">
+      <svg class="hanging-ornaments" viewBox="0 0 430 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFE39F" />
+            <stop offset="55%" stop-color="#F0C265" />
+            <stop offset="100%" stop-color="#C88E32" />
+          </linearGradient>
+          <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Left Crescent Moon -->
+        <g class="sway sway-slow">
+          <line x1="56" y1="0" x2="56" y2="48" stroke="rgba(240, 201, 117, 0.4)" stroke-width="1" />
+          <path
+            d="M66 46 C48 46 37 61 37 78 C37 96 50 110 68 110 C77 110 85 106 90 99 C81 102 72 100 66 93 C58 84 58 69 66 60 C72 53 81 51 89 54 C83 48 75 46 66 46 Z"
+            fill="url(#goldGrad)"
+            filter="url(#goldGlow)"
+          />
+        </g>
+
+        <!-- Left-Center Star -->
+        <g class="sway sway-med">
+          <line x1="145" y1="0" x2="145" y2="56" stroke="rgba(240, 201, 117, 0.4)" stroke-width="1" />
+          <path
+            d="M145 53 L149.2 62.2 L159.2 63.3 L151.7 70.1 L153.8 80 L145 75 L136.2 80 L138.3 70.1 L130.8 63.3 L140.8 62.2 Z"
+            fill="url(#goldGrad)"
+            filter="url(#goldGlow)"
+          />
+        </g>
+
+        <!-- Center Small Star -->
+        <g class="sway sway-fast">
+          <line x1="222" y1="0" x2="222" y2="34" stroke="rgba(240, 201, 117, 0.4)" stroke-width="1" />
+          <path
+            d="M222 32 L224.8 38.4 L231.6 39.2 L226.5 43.9 L227.9 50.6 L222 47.2 L216.1 50.6 L217.5 43.9 L212.4 39.2 L219.2 38.4 Z"
+            fill="url(#goldGrad)"
+            filter="url(#goldGlow)"
+          />
+        </g>
+
+        <!-- Right-Center Larger Star -->
+        <g class="sway sway-slow-alt">
+          <line x1="300" y1="0" x2="300" y2="66" stroke="rgba(240, 201, 117, 0.4)" stroke-width="1" />
+          <path
+            d="M300 63 L305.2 74.2 L317.4 75.6 L308.3 84 L310.8 96.2 L300 90.1 L289.2 96.2 L291.7 84 L282.6 75.6 L294.8 74.2 Z"
+            fill="url(#goldGrad)"
+            filter="url(#goldGlow)"
+          />
+        </g>
+
+        <!-- Right Smaller Crescent Moon -->
+        <g class="sway sway-med-alt">
+          <line x1="366" y1="0" x2="366" y2="36" stroke="rgba(240, 201, 117, 0.4)" stroke-width="1" />
+          <path
+            d="M360 35 C372 35 380 45 380 57 C380 69 371 78 359 78 C353 78 348 75 344 71 C350 73 356 71 360 67 C365 61 365 51 360 45 C356 40 350 39 344 41 C348 37 354 35 360 35 Z"
+            fill="url(#goldGrad)"
+            filter="url(#goldGlow)"
+          />
+        </g>
+      </svg>
+    </header>
+
+    <!-- Subtle Music & Sound Toggle -->
+    <button class="sound-btn" id="soundToggle" type="button" aria-label="Toggle music and sound effects" title="Music & Sound On/Off">
+      <span class="eq-bars" id="eqBars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+
+    <!-- Dynamic Interactive Screen Container -->
+    <section class="screen-host" id="screenHost">
+      <!-- Screen 1: Welcome / Landing -->
+      <div class="screen active" data-screen="welcome">
+        <div class="glass-card welcome-card">
+          <div class="avatar-badge">
+            <!-- Cute Chibi White Cat with Paws Together -->
+            <svg viewBox="0 0 100 100" class="cat-svg" aria-hidden="true">
+              <!-- Ears -->
+              <path d="M24 38 L20 14 L42 26 Z" fill="#FFFFFF" stroke="#E8DCF5" stroke-width="2" stroke-linejoin="round" />
+              <path d="M76 38 L80 14 L58 26 Z" fill="#FFFFFF" stroke="#E8DCF5" stroke-width="2" stroke-linejoin="round" />
+              <path d="M25 34 L23 20 L37 28 Z" fill="#FFB5CE" />
+              <path d="M75 34 L77 20 L63 28 Z" fill="#FFB5CE" />
+              <!-- Head / Body -->
+              <ellipse cx="50" cy="54" rx="31" ry="27" fill="#FFFFFF" />
+              <path d="M27 72 C27 88 73 88 73 72 Z" fill="#FFFFFF" />
+              <!-- Blush -->
+              <ellipse cx="32" cy="56" rx="5.5" ry="3.2" fill="#FFA8C8" opacity="0.7" />
+              <ellipse cx="68" cy="56" rx="5.5" ry="3.2" fill="#FFA8C8" opacity="0.7" />
+              <!-- Eyes -->
+              <circle cx="38" cy="49" r="3.6" fill="#2A2444" />
+              <circle cx="62" cy="49" r="3.6" fill="#2A2444" />
+              <circle cx="39.2" cy="47.8" r="1.2" fill="#FFFFFF" />
+              <circle cx="63.2" cy="47.8" r="1.2" fill="#FFFFFF" />
+              <!-- Nose & Mouth -->
+              <path d="M47 54 L53 54 L50 57 Z" fill="#FF7CA8" />
+              <path d="M45 59 Q47.5 62 50 59 Q52.5 62 55 59" stroke="#2A2444" stroke-width="1.8" stroke-linecap="round" fill="none" />
+              <!-- Cute Paws Together + Tiny Heart -->
+              <ellipse cx="42" cy="76" rx="7" ry="5.5" fill="#FFF5FA" stroke="#E8DCF5" stroke-width="1.5" />
+              <ellipse cx="58" cy="76" rx="7" ry="5.5" fill="#FFF5FA" stroke="#E8DCF5" stroke-width="1.5" />
+              <path d="M50 72 C48 69 44 70 44 73 C44 76 50 79 50 79 C50 79 56 76 56 73 C56 70 52 69 50 72 Z" fill="#FF6B9E" />
+            </svg>
+          </div>
+          <h1 class="script-title">Hello, <span class="js-name">Cutiepie</span></h1>
+          <p class="subtitle">Perfect! A special little place, made just for you.</p>
+          <button class="btn btn-pink-glow" id="btnBegin" type="button">
+            Let's Begin <span class="btn-heart">🤍</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 2: A Special Number (17) -->
+      <div class="screen" data-screen="number">
+        <div class="glass-card number-card">
+          <h2 class="script-title">A Special Number</h2>
+          <p class="subtitle">Let's see how many wonderful years you've collected...</p>
+
+          <div class="digit-pair" id="digitPair">
+            <div class="digit-tile">
+              <div class="digit-reel" id="reelTens">
+                <span class="digit-item question">?</span>
+              </div>
+            </div>
+            <div class="digit-tile">
+              <div class="digit-reel" id="reelOnes">
+                <span class="digit-item question">?</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-amber" id="btnRevealAge" type="button">
+            <span class="sparkle-icon">✨</span> Reveal
+          </button>
+          <p class="status-hint hidden" id="ageHint">Let's find out... ✨</p>
+          <button class="btn btn-pink-glow hidden mt-sm" id="btnAgeNext" type="button">
+            Continue →
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 3: 12 Things I Love About You -->
+      <div class="screen" data-screen="things">
+        <div class="header-pill">
+          <h2 class="script-title sm">12 Things I Love About You</h2>
+          <p class="pill-sub">Little things I adore ❤️</p>
+        </div>
+
+        <div class="deck-area">
+          <div class="deck-stack" id="deckStack">
+            <div class="deck-bg-card layer-2"></div>
+            <div class="deck-bg-card layer-1"></div>
+
+            <div class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="Tap to flip card">
+              <div class="flip-card-inner" id="flipCardInner">
+                <!-- Front -->
+                <div class="flip-face flip-front">
+                  <span class="card-number" id="cardNumberFront">#1</span>
+                  <span class="tap-pill">Tap to flip ✨</span>
+                </div>
+                <!-- Back -->
+                <div class="flip-face flip-back">
+                  <div class="back-badge">
+                    <span class="back-heart">💖</span>
+                    <span class="back-num" id="cardNumberBack">#1</span>
+                  </div>
+                  <p class="card-quote" id="cardQuote"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="deck-controls">
+            <span class="deck-counter" id="deckCounter">1 / 12</span>
+            <button class="btn btn-magenta" id="btnNextCard" type="button">
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 4: Pop the Balloons -->
+      <div class="screen" data-screen="balloons">
+        <div class="header-pill">
+          <h2 class="script-title sm">Pop the Balloons</h2>
+          <p class="pill-sub">Tap to see what I think of you ❤️</p>
+        </div>
+
+        <div class="balloon-arena" id="balloonArena">
+          <!-- Balloons injected cleanly by script.js -->
+        </div>
+
+        <div class="balloon-footer">
+          <button class="btn btn-pink-glow hidden" id="btnBalloonsNext" type="button">
+            Continue →
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 5: Cute Memories -->
+      <div class="screen" data-screen="memories">
+        <div class="header-pill">
+          <h2 class="script-title sm">Cute Memories</h2>
+          <p class="pill-sub">Moments I'll treasure forever ❤️</p>
+        </div>
+
+        <p class="memories-lead">Collecting some precious memories... 💖</p>
+
+        <div class="polaroid-stage" id="polaroidStage">
+          <div class="polaroid-back"></div>
+          <button class="polaroid-card" id="polaroidCard" type="button" aria-label="Tap to view next memory">
+            <div class="polaroid-photo" id="polaroidArt"></div>
+            <p class="polaroid-caption" id="polaroidCaption"></p>
+            <span class="polaroid-tap-hint" id="polaroidCount">1 / 4 · Tap photo ✨</span>
+          </button>
+        </div>
+
+        <button class="btn btn-magenta mt-sm" id="btnMemoriesNext" type="button">
+          Next →
+        </button>
+      </div>
+
+      <!-- Screen 6: Make a Wish! (Birthday Cake) -->
+      <div class="screen" data-screen="cake">
+        <div class="open-canvas">
+          <h2 class="script-title lg">Make a Wish!</h2>
+          <p class="subtitle">Tap the flame on each candle to blow it out.</p>
+
+          <div class="cake-wrapper" id="cakeWrapper">
+            <!-- 5 Interactive Candles + Two-Layer Drip Cake -->
+            <div class="candles-row" id="candlesRow">
+              <!-- Generated by JS: 5 clickable candles -->
+            </div>
+
+            <svg class="cake-svg" viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Dark Plate Shadow -->
+              <ellipse cx="140" cy="166" rx="122" ry="16" fill="rgba(4, 6, 28, 0.65)" />
+              <!-- Cake Plate -->
+              <ellipse cx="140" cy="160" rx="112" ry="12" fill="#DCE1F9" opacity="0.22" />
+
+              <!-- Bottom Tier -->
+              <rect x="44" y="98" width="192" height="62" rx="14" fill="#FFFFFF" />
+              <!-- Pink Middle Stripe -->
+              <rect x="44" y="128" width="192" height="11" fill="#F9B4D0" />
+              <!-- Bottom Tier Pastel Drip Frosting -->
+              <path
+                d="M44 108 C44 98 52 96 62 96 L218 96 C228 96 236 98 236 108 L236 114 C228 114 226 124 218 124 C210 124 209 112 200 112 C191 112 190 126 181 126 C172 126 171 113 162 113 C153 113 151 127 141 127 C131 127 129 113 120 113 C111 113 110 125 101 125 C92 125 90 112 81 112 C72 112 71 122 62 122 C54 122 52 114 44 114 Z"
+                fill="#F9B4D0"
+              />
+
+              <!-- Top Tier -->
+              <rect x="70" y="42" width="140" height="58" rx="12" fill="#FFFFFF" />
+              <!-- Top Tier Pastel Drip Frosting -->
+              <path
+                d="M70 52 C70 43 78 40 88 40 L192 40 C202 40 210 43 210 52 L210 58 C202 58 200 72 192 72 C184 72 182 56 173 56 C164 56 163 74 154 74 C145 74 143 57 134 57 C125 57 124 72 115 72 C106 72 104 56 95 56 C86 56 85 69 78 69 C73 69 72 58 70 58 Z"
+                fill="#F9B4D0"
+              />
+              <!-- Top Cream Highlight -->
+              <ellipse cx="140" cy="43" rx="68" ry="8" fill="#FFD4E5" />
+              <!-- Subtle Sprinkles -->
+              <circle cx="105" cy="44" r="2.2" fill="#FDE047" />
+              <circle cx="132" cy="42" r="2.2" fill="#60A5FA" />
+              <circle cx="158" cy="45" r="2.2" fill="#F472B6" />
+              <circle cx="180" cy="43" r="2.2" fill="#34D399" />
+            </svg>
+          </div>
+
+          <p class="wish-progress" id="wishProgress">5 candles left to blow out</p>
+          <button class="btn btn-yellow-glow hidden mt-sm" id="btnCakeNext" type="button">
+            Continue ✨
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 7: Celebration Transition -->
+      <div class="screen" data-screen="celebrate">
+        <div class="open-canvas">
+          <div class="party-cat-wrap">
+            <!-- Cute White Cat with Yellow Polka-Dot Party Hat & Pink Party Horn -->
+            <svg viewBox="0 0 160 155" class="party-cat-svg" aria-hidden="true">
+              <!-- Party Hat -->
+              <path d="M58 46 L80 8 L104 46 Z" fill="#FDE047" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="80" cy="7" r="6" fill="#FF6B9E" />
+              <circle cx="76" cy="27" r="3" fill="#FF6B9E" />
+              <circle cx="87" cy="36" r="3" fill="#60A5FA" />
+              <circle cx="70" cy="39" r="2.6" fill="#34D399" />
+              <!-- Ears -->
+              <path d="M46 56 L40 30 L64 44 Z" fill="#FFFFFF" stroke="#E8DCF5" stroke-width="2" stroke-linejoin="round" />
+              <path d="M114 56 L120 30 L96 44 Z" fill="#FFFFFF" stroke="#E8DCF5" stroke-width="2" stroke-linejoin="round" />
+              <path d="M48 51 L44 36 L58 45 Z" fill="#FFB5CE" />
+              <path d="M112 51 L116 36 L102 45 Z" fill="#FFB5CE" />
+              <!-- Head & Body -->
+              <ellipse cx="80" cy="76" rx="37" ry="32" fill="#FFFFFF" />
+              <path d="M50 100 C46 132 114 132 110 100 Z" fill="#FFFFFF" />
+              <!-- Happy Squinting Eyes -->
+              <path d="M59 71 Q65 65 71 71" stroke="#2A2444" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <path d="M89 71 Q95 65 101 71" stroke="#2A2444" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <!-- Blush -->
+              <ellipse cx="56" cy="80" rx="6" ry="3.5" fill="#FFA8C8" opacity="0.75" />
+              <ellipse cx="104" cy="80" rx="6" ry="3.5" fill="#FFA8C8" opacity="0.75" />
+              <!-- Party Horn -->
+              <path d="M84 85 L134 72 L137 83 L85 90 Z" fill="#FF6B9E" stroke="#F43F94" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M102 80 L104 87 M117 77 L119 85" stroke="#FDE047" stroke-width="2.5" />
+              <!-- Sparkles around horn -->
+              <circle cx="144" cy="68" r="2.8" fill="#FDE047" />
+              <circle cx="148" cy="80" r="2.2" fill="#60A5FA" />
+              <circle cx="141" cy="90" r="2.5" fill="#FF85B3" />
+              <!-- Paws -->
+              <ellipse cx="64" cy="112" rx="8" ry="6" fill="#FFF5FA" stroke="#E8DCF5" stroke-width="1.5" />
+              <ellipse cx="96" cy="112" rx="8" ry="6" fill="#FFF5FA" stroke="#E8DCF5" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <h2 class="script-title lg">Yay! Happy Birthday, <span class="js-name">Cutiepie</span></h2>
+
+          <button class="btn btn-yellow-glow mt-md" id="btnOpenLetter" type="button">
+            Open Your Letter <span class="btn-icon">✉️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 8: Birthday Letter -->
+      <div class="screen" data-screen="letter">
+        <div class="glass-card letter-card">
+          <div class="letter-badge">
+            <!-- Cute White Cat Holding a Flower Basket -->
+            <svg viewBox="0 0 100 100" class="cat-svg" aria-hidden="true">
+              <path d="M26 38 L22 16 L42 27 Z" fill="#FFFFFF" stroke="#E8DCF5" stroke-width="2" stroke-linejoin="round" />
+              <path d="M74 38 L78 16 L58 27 Z" fill="#FFFFFF" stroke="#E8DCF5" stroke-width="2" stroke-linejoin="round" />
+              <path d="M27 34 L25 22 L38 28 Z" fill="#FFB5CE" />
+              <path d="M73 34 L75 22 L62 28 Z" fill="#FFB5CE" />
+              <ellipse cx="50" cy="51" rx="28" ry="24" fill="#FFFFFF" />
+              <circle cx="39" cy="47" r="3.2" fill="#2A2444" />
+              <circle cx="61" cy="47" r="3.2" fill="#2A2444" />
+              <circle cx="40" cy="46" r="1.1" fill="#FFFFFF" />
+              <circle cx="62" cy="46" r="1.1" fill="#FFFFFF" />
+              <ellipse cx="33" cy="54" rx="5" ry="3" fill="#FFA8C8" opacity="0.7" />
+              <ellipse cx="67" cy="54" rx="5" ry="3" fill="#FFA8C8" opacity="0.7" />
+              <path d="M47 52 L53 52 L50 55 Z" fill="#FF7CA8" />
+              <!-- Flower / Gift Basket -->
+              <circle cx="40" cy="68" r="6" fill="#FF7CA8" />
+              <circle cx="50" cy="65" r="6.5" fill="#FDE047" />
+              <circle cx="60" cy="68" r="6" fill="#C084FC" />
+              <path d="M33 71 L67 71 L62 87 L38 87 Z" fill="#F5B041" stroke="#D68910" stroke-width="1.5" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <h2 class="script-title">My Dear <span class="js-name">Cutiepie</span></h2>
+
+          <div class="letter-body" id="letterBody">
+            <p>
+              Today is a beautiful reminder of how lucky I am to have someone as amazing as you in my life.
+            </p>
+            <p>
+              You bring so much happiness, warmth, and positivity just by being yourself.
+            </p>
+            <p>
+              Over time, so many wonderful memories and little moments have found a special place in my heart.
+            </p>
+            <p>
+              No matter where life takes us, I will always cherish those moments and be grateful for having you in my life.
+            </p>
+          </div>
+
+          <button class="btn btn-pink-bright mt-sm" id="btnOneLastThing" type="button">
+            One last thing →
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 9: Final Gift Box Reveal -->
+      <div class="screen" data-screen="gift">
+        <div class="open-canvas">
+          <h2 class="script-title lg">One last thing for you...</h2>
+          <p class="subtitle">Tap the gift to open</p>
+
+          <button class="gift-box-btn" id="giftBoxBtn" type="button" aria-label="Tap the gift to open">
+            <div class="gift-sparkles" id="giftSparkles" aria-hidden="true">
+              <span>✨</span><span>💖</span><span>✨</span><span>⭐</span><span>✨</span>
+            </div>
+
+            <svg viewBox="0 0 220 220" class="gift-svg" id="giftSvg" aria-hidden="true">
+              <!-- Shadow -->
+              <ellipse cx="110" cy="196" rx="74" ry="12" fill="rgba(4, 6, 28, 0.6)" />
+
+              <!-- Box Base -->
+              <g class="gift-base">
+                <rect x="44" y="96" width="132" height="94" rx="12" fill="#EC1E79" />
+                <rect x="44" y="96" width="132" height="14" fill="#BE145F" opacity="0.5" />
+                <!-- Vertical Yellow Ribbon -->
+                <rect x="97" y="96" width="26" height="94" fill="#FACC15" />
+                <rect x="108" y="96" width="4" height="94" fill="#FEF08A" opacity="0.6" />
+              </g>
+
+              <!-- Box Lid + Bow (Animates Open) -->
+              <g class="gift-lid" id="giftLid">
+                <!-- Lid -->
+                <rect x="34" y="68" width="152" height="32" rx="10" fill="#F43F94" />
+                <rect x="95" y="68" width="30" height="32" fill="#FACC15" />
+                <!-- Yellow Loop Bow -->
+                <path d="M110 68 C94 44 64 46 66 64 C68 74 94 71 110 68 Z" fill="#FACC15" stroke="#EAB308" stroke-width="2" />
+                <path d="M110 68 C126 44 156 46 154 64 C152 74 126 71 110 68 Z" fill="#FACC15" stroke="#EAB308" stroke-width="2" />
+                <circle cx="110" cy="66" r="9" fill="#FDE047" stroke="#EAB308" stroke-width="2" />
+              </g>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 10: Closing / End Screen -->
+      <div class="screen" data-screen="end">
+        <div class="glass-card end-card">
+          <div class="couple-cats-badge">
+            <!-- Two Cute Cartoon Cats Hugging/Floating Together -->
+            <svg viewBox="0 0 130 100" class="couple-cats-svg" aria-hidden="true">
+              <!-- White Cat (Left) -->
+              <path d="M28 42 L24 22 L42 32 Z" fill="#FFFFFF" stroke="#E8DCF5" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M62 42 L66 22 L48 32 Z" fill="#FFFFFF" stroke="#E8DCF5" stroke-width="1.5" stroke-linejoin="round" />
+              <ellipse cx="45" cy="54" rx="22" ry="20" fill="#FFFFFF" />
+              <path d="M27 66 C27 84 63 84 63 66 Z" fill="#FFFFFF" />
+              <path d="M35 51 Q39 47 43 51" stroke="#2A2444" stroke-width="2" stroke-linecap="round" fill="none" />
+              <path d="M49 51 Q53 47 57 51" stroke="#2A2444" stroke-width="2" stroke-linecap="round" fill="none" />
+              <ellipse cx="34" cy="57" rx="4" ry="2.4" fill="#FFA8C8" opacity="0.7" />
+
+              <!-- Tan/Peach Cat (Right) -->
+              <path d="M66 44 L62 24 L80 34 Z" fill="#FAD7B8" stroke="#E7BC96" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M100 44 L104 24 L86 34 Z" fill="#FAD7B8" stroke="#E7BC96" stroke-width="1.5" stroke-linejoin="round" />
+              <ellipse cx="83" cy="56" rx="22" ry="20" fill="#FAD7B8" />
+              <path d="M65 68 C65 86 101 86 101 68 Z" fill="#FAD7B8" />
+              <path d="M72 53 Q76 49 80 53" stroke="#2A2444" stroke-width="2" stroke-linecap="round" fill="none" />
+              <path d="M86 53 Q90 49 94 53" stroke="#2A2444" stroke-width="2" stroke-linecap="round" fill="none" />
+              <ellipse cx="94" cy="59" rx="4" ry="2.4" fill="#FFA8C8" opacity="0.7" />
+
+              <!-- Floating Heart Between Them -->
+              <path d="M65 24 C62 19 55 21 55 26 C55 31 65 37 65 37 C65 37 75 31 75 26 C75 21 68 19 65 24 Z" fill="#FF6B9E" />
+            </svg>
+          </div>
+
+          <h2 class="script-title">Thank you for being in my life.</h2>
+
+          <p class="end-copy">
+            I hope this little world made you smile today.<br />
+            Happy Birthday once again, <span class="js-name">Cutiepie</span> ❤️
+          </p>
+
+          <div class="the-end-divider">
+            <span></span>
+            <em class="script-end">— The End —</em>
+            <span></span>
+          </div>
+
+          <button class="replay-link" id="btnReplay" type="button">
+            ↻ Replay Surprise
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent Bottom Footer: Glossy Gold & Dark Charcoal Balloons -->
+    <footer class="balloons-footer" aria-hidden="true">
+      <div class="footer-balloon gold b1"></div>
+      <div class="footer-balloon dark b2"></div>
+      <div class="footer-balloon gold b3"></div>
+      <div class="footer-balloon dark b4"></div>
+      <div class="footer-balloon gold b5"></div>
+      <div class="footer-balloon dark b6"></div>
+      <div class="footer-balloon gold b7"></div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
